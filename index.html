@@ -13,6 +13,14 @@
 <meta property="og:site_name" content="vdonethat">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FV0WCYQ48Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FV0WCYQ48Y', { anonymize_ip: true });
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1C1E'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%23F7F6F3'%3Ev%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -400,6 +408,27 @@
   var emptyEl = document.getElementById('empty');
   var cardsEl = document.getElementById('cards');
   var form = document.getElementById('searchForm');
+  var GA_ID = 'G-FV0WCYQ48Y';
+
+  /* One GA4 event per "Check on Amazon" click. Never blocks or changes the link. */
+  function trackAmazonClick(product) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'vdonethat_click', {
+      item_id: '#' + product.n,
+      product_title: product.title,
+      page_hash: location.hash,
+      destination: 'amazon'
+    });
+  }
+
+  cardsEl.addEventListener('click', function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a.cta') : null;
+    if (!link) return;
+    var card = link.closest('.card');
+    var number = card ? Number(card.getAttribute('data-number')) : 0;
+    var product = PRODUCTS.filter(function (p) { return p.n === number; })[0];
+    if (product) trackAmazonClick(product);
+  });
 
   function esc(value) {
     return String(value).replace(/[&<>"']/g, function (ch) {
