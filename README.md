@@ -11,5 +11,5 @@ Live: https://joyboxya-dot.github.io/vdonethat-links/
 ## Analytics
 
 - GA4 web stream `G-FV0WCYQ48Y` (same NoForceLab property; page path `/vdonethat-links/` keeps it apart from the funnel).
-- Event `vdonethat_click` on every "Check on Amazon" click: `item_id` (`#1` ~ `#4`), `product_title`, `page_hash` (`location.hash` at click time), `destination` (`amazon`).
-- The click handler does not prevent default, so the Amazon link opens exactly as before; `#1` ~ `#4` deep links work the same way.
+- Event `vdonethat_click` on every "Check on Amazon" click: `item_id` (`#1` ~ `#7`), `product_title`, `page_hash` (`location.hash` at click time), `destination` (`amazon`).
+- The click handler does not prevent default, so the Amazon link opens exactly as before; `#1` ~ `#7` deep links work the same way.
